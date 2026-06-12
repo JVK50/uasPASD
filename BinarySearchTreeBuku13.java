@@ -7,10 +7,12 @@ public class BinarySearchTreeBuku13 {
         root = null;
     }
 
+    // Method isEmpty() untuk mengecek apakah tree masih kosong
     public boolean isEmpty() {
         return root == null;
     }
 
+    // Method add()
     public void add(Buku13 data) {
         NodeBuku13 newNode = new NodeBuku13(data);
         if (isEmpty()) {
@@ -37,6 +39,7 @@ public class BinarySearchTreeBuku13 {
         }
     }
 
+    // Method find()
     public boolean find(String kodeBuku) {
         NodeBuku13 current = root;
         while (current != null) {
@@ -48,6 +51,7 @@ public class BinarySearchTreeBuku13 {
         return false;
     }
 
+    // Method traverseInOrder()
     public void traverseInOrder(NodeBuku13 node) {
         if (node != null) {
             traverseInOrder(node.left);
@@ -56,7 +60,7 @@ public class BinarySearchTreeBuku13 {
             traverseInOrder(node.right);
         }
     }
-
+    // Method traversePreOrder()
     public void traversePreOrder(NodeBuku13 node) {
         if (node != null) {
             node.data.tampilInformasi();
@@ -65,12 +69,12 @@ public class BinarySearchTreeBuku13 {
             traversePreOrder(node.right);
         }
     }
-
+    // Method hitungJumlahBuku()
     public int hitungJumlahBuku(NodeBuku13 node) {
         if (node == null) return 0;
         return 1 + hitungJumlahBuku(node.left) + hitungJumlahBuku(node.right);
     }
-
+    // Method cariBukuTertua()
     public Buku13 cariBukuTertua(NodeBuku13 node) {
         if (node == null) return null;
         Buku13 tertua = node.data;
