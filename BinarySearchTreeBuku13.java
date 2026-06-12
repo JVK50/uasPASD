@@ -1,0 +1,83 @@
+package smt2.uas;
+
+public class BinarySearchTreeBuku13 {
+    NodeBuku13 root;
+
+    public BinarySearchTreeBuku13() {
+        root = null;
+    }
+
+    public boolean isEmpty() {
+        return root == null;
+    }
+
+    public void add(Buku13 data) {
+        NodeBuku13 newNode = new NodeBuku13(data);
+        if (isEmpty()) {
+            root = newNode;
+        } else {
+            NodeBuku13 current = root;
+            while (true) {
+                if (data.kodeBuku.compareTo(current.data.kodeBuku) < 0) {
+                    if (current.left == null) {
+                        current.left = newNode;
+                        break;
+                    } else {
+                        current = current.left;
+                    }
+                } else {
+                    if (current.right == null) {
+                        current.right = newNode;
+                        break;
+                    } else {
+                        current = current.right;
+                    }
+                }
+            }
+        }
+    }
+
+    public boolean find(String kodeBuku) {
+        NodeBuku13 current = root;
+        while (current != null) {
+            int cmp = kodeBuku.compareTo(current.data.kodeBuku);
+            if (cmp == 0) return true;
+            else if (cmp < 0) current = current.left;
+            else current = current.right;
+        }
+        return false;
+    }
+
+    public void traverseInOrder(NodeBuku13 node) {
+        if (node != null) {
+            traverseInOrder(node.left);
+            node.data.tampilInformasi();
+            System.out.println("---");
+            traverseInOrder(node.right);
+        }
+    }
+
+    public void traversePreOrder(NodeBuku13 node) {
+        if (node != null) {
+            node.data.tampilInformasi();
+            System.out.println("---");
+            traversePreOrder(node.left);
+            traversePreOrder(node.right);
+        }
+    }
+
+    public int hitungJumlahBuku(NodeBuku13 node) {
+        if (node == null) return 0;
+        return 1 + hitungJumlahBuku(node.left) + hitungJumlahBuku(node.right);
+    }
+
+    public Buku13 cariBukuTertua(NodeBuku13 node) {
+        if (node == null) return null;
+        Buku13 tertua = node.data;
+        Buku13 kiri = cariBukuTertua(node.left);
+        Buku13 kanan = cariBukuTertua(node.right);
+        if (kiri != null && kiri.tahunTerbit < tertua.tahunTerbit) tertua = kiri;
+        if (kanan != null && kanan.tahunTerbit < tertua.tahunTerbit) tertua = kanan;
+        return tertua;
+    }
+}
